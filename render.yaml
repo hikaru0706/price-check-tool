@@ -1,0 +1,34 @@
+# Render 用の構成。GitHub 連携で「Blueprint」からこのファイルを読み込むと
+# 自動でサービスが作られる。秘密情報(LWAトークン等)は Render のダッシュボードで
+# 環境変数として設定すること(このファイルには書かない)。
+services:
+  - type: web
+    name: pricing-tool
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 180
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      # 以下はダッシュボードで値を設定(sync:false で平文をリポジトリに残さない)
+      - key: APP_USERNAME
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
+      - key: LWA_CLIENT_ID
+        sync: false
+      - key: LWA_CLIENT_SECRET
+        sync: false
+      - key: LWA_REFRESH_TOKEN_NA
+        sync: false
+      - key: LWA_REFRESH_TOKEN_EU
+        sync: false
+      - key: LWA_REFRESH_TOKEN_JP
+        sync: false
+      - key: LWA_REFRESH_TOKEN_AU
+        sync: false
+      - key: LWA_REFRESH_TOKEN_SG
+        sync: false
+      - key: SP_API_MARKETPLACE_IDS
+        sync: false

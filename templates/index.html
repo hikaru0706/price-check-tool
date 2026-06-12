@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASIN 価格一覧</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; color: #222; }
+    h1 { font-size: 1.3rem; }
+    form { margin-bottom: 1.5rem; }
+    textarea { width: 100%; max-width: 640px; height: 80px; font-family: monospace; padding: .5rem; }
+    button { padding: .5rem 1.2rem; font-size: 1rem; cursor: pointer; margin-top: .5rem; }
+    table { border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .8rem; text-align: right; }
+    th:first-child, td:first-child { text-align: left; font-family: monospace; }
+    thead th { background: #f4f4f4; }
+    td.empty { color: #bbb; text-align: center; }
+    .error { color: #b00020; background: #fde7e9; padding: .8rem 1rem; border-radius: 4px; max-width: 640px; }
+    .hint { color: #666; font-size: .85rem; }
+  </style>
+</head>
+<body>
+  <h1>ASIN 価格一覧(マーケットプレイス別)</h1>
+
+  <nav style="margin-bottom:1rem;">
+    <a href="/compare">→ セット品 価格比較ページ</a>
+  </nav>
+
+  <form method="post">
+    <label for="asins">ASIN(改行・カンマ・空白区切りで複数可)</label><br>
+    <textarea id="asins" name="asins" placeholder="B07XXXXX&#10;B08YYYYY">{{ asins_raw }}</textarea><br>
+    <button type="submit">価格を取得</button>
+  </form>
+
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+
+  {% if rows %}
+    <table>
+      <thead>
+        <tr>{% for h in header %}<th>{{ h }}</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            {% for cell in row %}
+              {% if loop.first %}
+                <td>{{ cell }}</td>
+              {% elif cell == "-" %}
+                <td class="empty">-</td>
+              {% else %}
+                <td>{{ cell }}</td>
+              {% endif %}
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="hint">セルの値は New 条件の LandedPrice。通貨はヘッダ括弧内を参照。</p>
+  {% endif %}
+</body>
+</html>

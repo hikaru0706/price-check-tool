@@ -1,0 +1,10 @@
+# 秘密情報。コミット禁止
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# 出力物
+*.csv
